@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>google sign-in</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.190090436487-jsv6ghs72sa6b56jmi7fldsbgpsk7fd0</string>
+			</array>
+		</dict>
+		<dict/>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Diese App benötigt möglichen Kamerazugriff durch verwendete Bibliotheken.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Wähle ein Foto aus deiner Bibliothek, um es im Feed zu teilen.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+</dict>
+</plist>

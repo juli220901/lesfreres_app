@@ -1,0 +1,669 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C6185C012F32AF58002DDB54 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = C6185C002F32AF58002DDB54 /* FirebaseAuth */; };
+		C6185C032F32AF67002DDB54 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = C6185C022F32AF67002DDB54 /* FirebaseFirestore */; };
+		C6185C1B2F32B56F002DDB54 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = C6185C1A2F32B56F002DDB54 /* GoogleService-Info.plist */; };
+		C63D51632F33FC9D00F29E76 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = C63D51622F33FC9D00F29E76 /* FirebaseStorage */; };
+		C6560C9E2F573A70000EC90D /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = C6560C9D2F573A70000EC90D /* StripePaymentSheet */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C61836E92F3019F9002DDB54 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C61836D32F3019F7002DDB54 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C61836DA2F3019F7002DDB54;
+			remoteInfo = Lesfreres;
+		};
+		C61836F32F3019F9002DDB54 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C61836D32F3019F7002DDB54 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C61836DA2F3019F7002DDB54;
+			remoteInfo = Lesfreres;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		C61836DB2F3019F7002DDB54 /* Lesfreres.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lesfreres.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C61836E82F3019F9002DDB54 /* LesfreresTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LesfreresTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C61836F22F3019F9002DDB54 /* LesfreresUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LesfreresUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C6185C1A2F32B56F002DDB54 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C6185C142F32B298002DDB54 /* Exceptions for "Lesfreres" folder in "Lesfreres" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C61836DA2F3019F7002DDB54 /* Lesfreres */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		C61836DD2F3019F7002DDB54 /* Lesfreres */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C6185C142F32B298002DDB54 /* Exceptions for "Lesfreres" folder in "Lesfreres" target */,
+			);
+			path = Lesfreres;
+			sourceTree = "<group>";
+		};
+		C61836EB2F3019F9002DDB54 /* LesfreresTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LesfreresTests;
+			sourceTree = "<group>";
+		};
+		C61836F52F3019F9002DDB54 /* LesfreresUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LesfreresUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C61836D82F3019F7002DDB54 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C6560C9E2F573A70000EC90D /* StripePaymentSheet in Frameworks */,
+				C6185C012F32AF58002DDB54 /* FirebaseAuth in Frameworks */,
+				C6185C032F32AF67002DDB54 /* FirebaseFirestore in Frameworks */,
+				C63D51632F33FC9D00F29E76 /* FirebaseStorage in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C61836E52F3019F9002DDB54 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C61836EF2F3019F9002DDB54 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C61836D22F3019F7002DDB54 = {
+			isa = PBXGroup;
+			children = (
+				C6185C1A2F32B56F002DDB54 /* GoogleService-Info.plist */,
+				C61836DD2F3019F7002DDB54 /* Lesfreres */,
+				C61836EB2F3019F9002DDB54 /* LesfreresTests */,
+				C61836F52F3019F9002DDB54 /* LesfreresUITests */,
+				C6185BF72F3173BD002DDB54 /* Frameworks */,
+				C61836DC2F3019F7002DDB54 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C61836DC2F3019F7002DDB54 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C61836DB2F3019F7002DDB54 /* Lesfreres.app */,
+				C61836E82F3019F9002DDB54 /* LesfreresTests.xctest */,
+				C61836F22F3019F9002DDB54 /* LesfreresUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C6185BF72F3173BD002DDB54 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C61836DA2F3019F7002DDB54 /* Lesfreres */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C61836FC2F3019F9002DDB54 /* Build configuration list for PBXNativeTarget "Lesfreres" */;
+			buildPhases = (
+				C61836D72F3019F7002DDB54 /* Sources */,
+				C61836D82F3019F7002DDB54 /* Frameworks */,
+				C61836D92F3019F7002DDB54 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C61836DD2F3019F7002DDB54 /* Lesfreres */,
+			);
+			name = Lesfreres;
+			packageProductDependencies = (
+				C6185C002F32AF58002DDB54 /* FirebaseAuth */,
+				C6185C022F32AF67002DDB54 /* FirebaseFirestore */,
+				C63D51622F33FC9D00F29E76 /* FirebaseStorage */,
+				C6560C9D2F573A70000EC90D /* StripePaymentSheet */,
+			);
+			productName = Lesfreres;
+			productReference = C61836DB2F3019F7002DDB54 /* Lesfreres.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C61836E72F3019F9002DDB54 /* LesfreresTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C61836FF2F3019F9002DDB54 /* Build configuration list for PBXNativeTarget "LesfreresTests" */;
+			buildPhases = (
+				C61836E42F3019F9002DDB54 /* Sources */,
+				C61836E52F3019F9002DDB54 /* Frameworks */,
+				C61836E62F3019F9002DDB54 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C61836EA2F3019F9002DDB54 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C61836EB2F3019F9002DDB54 /* LesfreresTests */,
+			);
+			name = LesfreresTests;
+			packageProductDependencies = (
+			);
+			productName = LesfreresTests;
+			productReference = C61836E82F3019F9002DDB54 /* LesfreresTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C61836F12F3019F9002DDB54 /* LesfreresUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C61837022F3019F9002DDB54 /* Build configuration list for PBXNativeTarget "LesfreresUITests" */;
+			buildPhases = (
+				C61836EE2F3019F9002DDB54 /* Sources */,
+				C61836EF2F3019F9002DDB54 /* Frameworks */,
+				C61836F02F3019F9002DDB54 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C61836F42F3019F9002DDB54 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C61836F52F3019F9002DDB54 /* LesfreresUITests */,
+			);
+			name = LesfreresUITests;
+			packageProductDependencies = (
+			);
+			productName = LesfreresUITests;
+			productReference = C61836F22F3019F9002DDB54 /* LesfreresUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C61836D32F3019F7002DDB54 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					C61836DA2F3019F7002DDB54 = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+					C61836E72F3019F9002DDB54 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = C61836DA2F3019F7002DDB54;
+					};
+					C61836F12F3019F9002DDB54 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = C61836DA2F3019F7002DDB54;
+					};
+				};
+			};
+			buildConfigurationList = C61836D62F3019F7002DDB54 /* Build configuration list for PBXProject "Lesfreres" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C61836D22F3019F7002DDB54;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C618374C2F3020E4002DDB54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				C6560C9C2F573A70000EC90D /* XCRemoteSwiftPackageReference "stripe-ios" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C61836DC2F3019F7002DDB54 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C61836DA2F3019F7002DDB54 /* Lesfreres */,
+				C61836E72F3019F9002DDB54 /* LesfreresTests */,
+				C61836F12F3019F9002DDB54 /* LesfreresUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C61836D92F3019F7002DDB54 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C6185C1B2F32B56F002DDB54 /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C61836E62F3019F9002DDB54 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C61836F02F3019F9002DDB54 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C61836D72F3019F7002DDB54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C61836E42F3019F9002DDB54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C61836EE2F3019F9002DDB54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C61836EA2F3019F9002DDB54 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C61836DA2F3019F7002DDB54 /* Lesfreres */;
+			targetProxy = C61836E92F3019F9002DDB54 /* PBXContainerItemProxy */;
+		};
+		C61836F42F3019F9002DDB54 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C61836DA2F3019F7002DDB54 /* Lesfreres */;
+			targetProxy = C61836F32F3019F9002DDB54 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C61836FA2F3019F9002DDB54 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C61836FB2F3019F9002DDB54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C61836FD2F3019F9002DDB54 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Lesfreres/Lesfreres.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = 3BQ696BU8R;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Lesfreres/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LesFreres;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LFDevelop.Lesfreres;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C61836FE2F3019F9002DDB54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Lesfreres/Lesfreres.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = 3BQ696BU8R;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Lesfreres/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LesFreres;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LFDevelop.Lesfreres;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C61837002F3019F9002DDB54 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LFDevelop.LesfreresTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Lesfreres.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Lesfreres";
+			};
+			name = Debug;
+		};
+		C61837012F3019F9002DDB54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LFDevelop.LesfreresTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Lesfreres.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Lesfreres";
+			};
+			name = Release;
+		};
+		C61837032F3019F9002DDB54 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LFDevelop.LesfreresUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Lesfreres;
+			};
+			name = Debug;
+		};
+		C61837042F3019F9002DDB54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LFDevelop.LesfreresUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Lesfreres;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C61836D62F3019F7002DDB54 /* Build configuration list for PBXProject "Lesfreres" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C61836FA2F3019F9002DDB54 /* Debug */,
+				C61836FB2F3019F9002DDB54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C61836FC2F3019F9002DDB54 /* Build configuration list for PBXNativeTarget "Lesfreres" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C61836FD2F3019F9002DDB54 /* Debug */,
+				C61836FE2F3019F9002DDB54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C61836FF2F3019F9002DDB54 /* Build configuration list for PBXNativeTarget "LesfreresTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C61837002F3019F9002DDB54 /* Debug */,
+				C61837012F3019F9002DDB54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C61837022F3019F9002DDB54 /* Build configuration list for PBXNativeTarget "LesfreresUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C61837032F3019F9002DDB54 /* Debug */,
+				C61837042F3019F9002DDB54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C618374C2F3020E4002DDB54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.8.0;
+			};
+		};
+		C6560C9C2F573A70000EC90D /* XCRemoteSwiftPackageReference "stripe-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stripe/stripe-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 25.7.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C6185C002F32AF58002DDB54 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C618374C2F3020E4002DDB54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		C6185C022F32AF67002DDB54 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C618374C2F3020E4002DDB54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		C63D51622F33FC9D00F29E76 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C618374C2F3020E4002DDB54 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		C6560C9D2F573A70000EC90D /* StripePaymentSheet */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C6560C9C2F573A70000EC90D /* XCRemoteSwiftPackageReference "stripe-ios" */;
+			productName = StripePaymentSheet;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C61836D32F3019F7002DDB54 /* Project object */;
+}
