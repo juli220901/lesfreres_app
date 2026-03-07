@@ -17,6 +17,7 @@ final class EditorStore: ObservableObject {
     @Published var zoomScale: Double = 0.9
     @Published var loadError: String?
     @Published var isLoading = false
+    @Published var lastAddedBeadID: UUID?
 
     /// Set beads from external source (CatalogCacheManager)
     func setBeads(_ newBeads: [Bead]) {
@@ -48,6 +49,7 @@ final class EditorStore: ObservableObject {
         // Create new ChainDot for each - don't use Array(repeating:) as it copies the same UUID!
         let additions = (0..<insertCount).map { _ in ChainDot(bead: bead) }
         chainDesign.dots.append(contentsOf: additions)
+        lastAddedBeadID = additions.last?.id
     }
 
     /// Insert a bead at a specific index in the chain (clamped).
@@ -57,6 +59,7 @@ final class EditorStore: ObservableObject {
         // Create new ChainDot for each - don't use Array(repeating:) as it copies the same UUID!
         let additions = (0..<insertCount).map { _ in ChainDot(bead: bead) }
         chainDesign.dots.insert(contentsOf: additions, at: clamped)
+        lastAddedBeadID = additions.last?.id
     }
 
     func remove(dot: ChainDot) {
@@ -77,6 +80,7 @@ final class EditorStore: ObservableObject {
             return ChainDot(bead: randomBead)
         }
         chainDesign.dots.append(contentsOf: additions)
+        lastAddedBeadID = additions.last?.id
     }
 
     /// Insert random beads from the given group at a specific index (one random bead per insertCount)
@@ -89,6 +93,7 @@ final class EditorStore: ObservableObject {
             return ChainDot(bead: randomBead)
         }
         chainDesign.dots.insert(contentsOf: additions, at: clamped)
+        lastAddedBeadID = additions.last?.id
     }
 
     var priceEstimate: Double {

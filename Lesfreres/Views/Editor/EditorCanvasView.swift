@@ -64,11 +64,22 @@ struct EditorCanvasView: View {
                 .padding(.bottom, 6)
 
                 VStack(spacing: 0) {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        chainContentView(chainHeight: chainHeight, screenWidth: geo.size.width)
+                    ScrollViewReader { proxy in
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            chainContentView(chainHeight: chainHeight, screenWidth: geo.size.width)
+                        }
+                        .frame(height: chainHeight + dropZoneExtensionBelow)
+                        .contentShape(Rectangle())
+                        .onChange(of: editorStore.lastAddedBeadID) { newID in
+                            if let id = newID {
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                                    withAnimation(.easeInOut(duration: 0.3)) {
+                                        proxy.scrollTo(id, anchor: .center)
+                                    }
+                                }
+                            }
+                        }
                     }
-                    .frame(height: chainHeight + dropZoneExtensionBelow)
-                    .contentShape(Rectangle())
                     .simultaneousGesture(
                         MagnificationGesture()
                             .onChanged { value in
@@ -205,6 +216,7 @@ struct EditorCanvasView: View {
                     provider.onDragEnd(for: dot.id)
                     return provider
                 }
+                .id(dot.id)
             }
             // Letzter Slot (nach letzter Perle)
             if let lastDot = editorStore.chainDesign.dots.last {
