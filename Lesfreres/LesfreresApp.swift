@@ -15,6 +15,17 @@ struct LesfreresApp: App {
         // Configure Firebase BEFORE creating AppState (which contains AuthStore)
         FirebaseService.shared.configureIfNeeded()
         
+        // Setup Navigation Bar Appearance for the new Brand aesthetic
+        // This preserves the native blur/shrink behavior while using Courier New
+        let courierNewFontLarge = UIFont(name: "CourierNewPS-BoldMT", size: 34) ?? UIFont.systemFont(ofSize: 34, weight: .bold)
+        let courierNewFontInline = UIFont(name: "CourierNewPS-BoldMT", size: 17) ?? UIFont.systemFont(ofSize: 17, weight: .bold)
+        
+        UINavigationBar.appearance().largeTitleTextAttributes = [.font: courierNewFontLarge]
+        UINavigationBar.appearance().titleTextAttributes = [.font: courierNewFontInline]
+
+        // Setup Tab Bar Appearance to match Brand
+        UITabBarItem.appearance().setTitleTextAttributes([.font: UIFont(name: "CourierNewPSMT", size: 10) ?? UIFont.systemFont(ofSize: 10)], for: .normal)
+        
         // Now it's safe to create AppState with AuthStore
         _appState = StateObject(wrappedValue: AppState())
     }
@@ -41,6 +52,7 @@ struct LesfreresApp: App {
                 }
             }
             .animation(.easeOut(duration: 0.5), value: appState.isFullyLoaded)
+            .font(.custom("CourierNewPSMT", size: 16)) // Global generic font fallback
         }
     }
 }

@@ -56,8 +56,11 @@ struct UserSettingsView: View {
                                 .scaleEffect(0.8)
                         }
                         Text("Benutzername speichern")
+                            .font(.custom("CourierNewPS-BoldMT", size: 15))
+                            .frame(maxWidth: .infinity)
                     }
                 }
+                .buttonStyle(PrimaryButtonStyle())
                 .disabled(editedUsername.isEmpty || editedUsername.count < 3 || isUsernameAvailable != true || isSavingUsername || editedUsername == authStore.currentUser?.username)
             } header: {
                 Text("Profil")
@@ -76,7 +79,10 @@ struct UserSettingsView: View {
                     }
                 } label: {
                     Text("Passwort ändern (E-Mail)")
+                        .font(.custom("CourierNewPS-BoldMT", size: 15))
+                        .frame(maxWidth: .infinity)
                 }
+                .buttonStyle(SecondaryButtonStyle())
             } header: {
                 Text("Sicherheit")
             } footer: {
@@ -94,8 +100,12 @@ struct UserSettingsView: View {
                                 .scaleEffect(0.8)
                         }
                         Text("Account löschen")
+                            .font(.custom("CourierNewPS-BoldMT", size: 15))
+                            .frame(maxWidth: .infinity)
                     }
                 }
+                .buttonStyle(.borderedProminent)
+                .tint(.red)
                 .disabled(authStore.isLoading)
             } header: {
                 Text("Gefahrenzone")

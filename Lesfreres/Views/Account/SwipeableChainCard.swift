@@ -27,7 +27,7 @@ struct SwipeableChainCard: View {
                         .font(.title2)
                         .foregroundStyle(.white)
                     Text("Bearbeiten")
-                        .font(.subheadline.bold())
+                        .font(.custom("CourierNewPS-BoldMT", size: 15))
                         .foregroundStyle(.white)
                     Spacer()
                 }
@@ -39,7 +39,7 @@ struct SwipeableChainCard: View {
                 HStack {
                     Spacer()
                     Text("Löschen")
-                        .font(.subheadline.bold())
+                        .font(.custom("CourierNewPS-BoldMT", size: 15))
                         .foregroundStyle(.white)
                     Image(systemName: "trash")
                         .font(.title2)
@@ -50,6 +50,7 @@ struct SwipeableChainCard: View {
                 .background(Color.red)
             }
             .clipShape(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+            .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
             
             // Main card content
             cardContent
@@ -71,7 +72,7 @@ struct SwipeableChainCard: View {
             // Header with name and actions
             HStack {
                 Text(chain.name)
-                    .font(.headline)
+                    .font(.custom("CourierNewPS-BoldMT", size: 17))
                 
                 Spacer()
                 
@@ -104,24 +105,25 @@ struct SwipeableChainCard: View {
             // Info row
             HStack {
                 Text(String(format: "%.2f €", chain.calculatedCost))
-                    .font(.subheadline.bold())
+                    .font(.custom("CourierNewPS-BoldMT", size: 15))
                 
                 Spacer()
                 
                 Text(String(format: "%.1f cm", chain.dots.reduce(0) { $0 + $1.length }))
-                    .font(.caption)
+                    .font(.custom("CourierNewPSMT", size: 12))
                     .foregroundStyle(.secondary)
             }
         }
         .padding()
         .background(
             RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Color.brandSecondaryBackground)
                 .overlay(
                     RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
                         .fill(deleteOverlayColor)
                 )
         )
+        .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
     }
     
     // Red tint that increases as user swipes left

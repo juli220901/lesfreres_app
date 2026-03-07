@@ -15,6 +15,7 @@ struct ProductDetailView: View {
     @State private var selectedSize: String?
     @State private var showCartNotification = false
     @State private var showSizeWarning = false
+    @State private var currentImageIndex = 0
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -22,22 +23,34 @@ struct ProductDetailView: View {
                 let imageSize = geo.size.width
                 ScrollView {
                     VStack(alignment: .center, spacing: DesignTokens.paddingMedium) {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 0) {
-                                ForEach(Array(product.image.enumerated()), id: \.offset) { index, imageName in
-                                    RemoteImageView(fileName: imageName, storageFolder: "products")
-                                        .frame(width: imageSize, height: imageSize)
-                                        .clipped()
-                                }
+                        TabView(selection: $currentImageIndex) {
+                            ForEach(Array(product.image.enumerated()), id: \.offset) { index, imageName in
+                                RemoteImageView(fileName: imageName, storageFolder: "products")
+                                    .frame(width: imageSize, height: imageSize)
+                                    .clipped()
+                                    .tag(index)
                             }
                         }
                         .frame(height: imageSize)
+                        .tabViewStyle(.page(indexDisplayMode: .never))
+                        
                         if product.image.count > 1 {
-                            HStack(spacing: 6) {
-                                ForEach(0..<product.image.count, id: \.self) { _ in
-                                    Circle()
-                                        .fill(Color(.systemGray4))
-                                        .frame(width: 6, height: 6)
+                            HStack(spacing: 12) {
+                                ForEach(0..<product.image.count, id: \.self) { index in
+                                    Button {
+                                        withAnimation {
+                                            currentImageIndex = index
+                                        }
+                                    } label: {
+                                        Rectangle()
+                                            .fill(currentImageIndex == index ? Color.brandPrimary : Color.brandBackground)
+                                            .overlay(Rectangle().stroke(Color.brandPrimary, lineWidth: 2))
+                                            .frame(
+                                                width: currentImageIndex == index ? 16 : 10,
+                                                height: currentImageIndex == index ? 16 : 10
+                                            )
+                                    }
+                                    .buttonStyle(.plain)
                                 }
                             }
                             .padding(.top, DesignTokens.paddingSmall)
@@ -45,26 +58,21 @@ struct ProductDetailView: View {
 
                     VStack(alignment: .center, spacing: DesignTokens.paddingSmall) {
                         Text(product.name)
-                            .font(.title.bold())
+                            .font(.custom("CourierNewPS-BoldMT", size: 28))
                             .multilineTextAlignment(.center)
                         if product.sale {
                             HStack(spacing: 8) {
                                 Text(String(format: "%.2f €", product.cost))
-                                    .font(.title3)
+                                    .font(.custom("CourierNewPSMT", size: 20))
                                     .strikethrough()
                                     .foregroundStyle(.secondary)
                                 Text(String(format: "%.2f €", product.saleCost))
-                                    .font(.title3.weight(.bold))
+                                    .font(.custom("CourierNewPS-BoldMT", size: 20))
                                     .foregroundStyle(.red)
                             }
                         } else {
                             Text(String(format: "%.2f €", product.cost))
-                                .font(.title3.weight(.semibold))
-                        }
-                        if let description = product.description1 {
-                            Text(description)
-                                .foregroundStyle(.secondary)
-                                .multilineTextAlignment(.center)
+                                .font(.custom("CourierNewPS-BoldMT", size: 20))
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -82,9 +90,11 @@ struct ProductDetailView: View {
                                             Haptics.tap()
                                             selectedSize = size.value
                                         }
-                                        .frame(minWidth: DesignTokens.minTouchHeight, minHeight: DesignTokens.minTouchHeight)
-                                        .buttonStyle(.bordered)
-                                        .tint(selectedSize == size.value ? .accentColor : .gray)
+                                        .frame(minWidth: 44, minHeight: 44)
+                                        .background(selectedSize == size.value ? Color.brandPrimary : Color.brandBackground, in: RoundedRectangle(cornerRadius: 4))
+                                        .foregroundStyle(selectedSize == size.value ? Color.brandInverted : Color.brandPrimary)
+                                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.brandPrimary, lineWidth: 2))
+                                        .buttonStyle(.plain)
                                     }
                                     Spacer(minLength: 0)
                                 }
@@ -197,7 +207,8 @@ struct ProductDetailView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DesignTokens.paddingMedium)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+            .background(Color.brandSecondaryBackground, in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+            .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
             .padding(.horizontal, DesignTokens.paddingMedium)
             .padding(.top, DesignTokens.paddingSmall)
             .padding(.bottom, DesignTokens.paddingLarge)

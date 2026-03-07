@@ -47,7 +47,7 @@ struct ContentView: View {
                     .tag(4)
 
             }
-            .tint(Color.accentColor)
+            .tint(Color.brandPrimary)
             
             // Cart notification banner
             if showCartNotification {
@@ -75,13 +75,13 @@ struct ContentView: View {
         HStack {
             Image(systemName: "cart.fill")
             Text("Warenkorb: \(cartStore.totalQuantity) Artikel")
-                .font(.subheadline.bold())
+                .font(.custom("CourierNewPS-BoldMT", size: 15))
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(Color.brandInverted)
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background(Color.accentColor, in: Capsule())
-        .shadow(radius: 4)
+        .background(Color.brandPrimary, in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+        .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
         .padding(.top, 60)
     }
 }

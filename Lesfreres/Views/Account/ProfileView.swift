@@ -142,6 +142,7 @@ struct ProfileView: View {
                 }
             }
             .navigationTitle("Mein Profil")
+            .font(.custom("CourierNewPSMT", size: 16))
             .task {
                 await loadRecentChains()
                 await loadStoreCreditBalance()

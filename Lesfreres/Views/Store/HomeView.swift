@@ -12,9 +12,9 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: DesignTokens.paddingLarge) {
                     VStack(alignment: .leading, spacing: DesignTokens.paddingSmall) {
                         Text("Les Freres")
-                            .font(.largeTitle.bold())
+                            .font(.custom("CourierNewPS-BoldMT", size: 34))
                         Text("Dein personalisierter Schmuck – jetzt als App.")
-                            .font(.subheadline)
+                            .font(.custom("CourierNewPSMT", size: 15))
                             .foregroundStyle(.secondary)
                     }
 
@@ -47,18 +47,21 @@ private struct HomeActionCard: View {
             Image(systemName: systemImage)
                 .font(.system(size: 28, weight: .semibold))
                 .frame(width: 52, height: 52)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusImage))
+                .background(Color.brandSecondaryBackground, in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusImage))
+                .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusImage).stroke(Color.brandPrimary, lineWidth: 2))
+                .foregroundStyle(Color.brandPrimary)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
-                    .font(.headline)
+                    .font(.custom("CourierNewPS-BoldMT", size: 17))
                 Text(subtitle)
-                    .font(.subheadline)
+                    .font(.custom("CourierNewPSMT", size: 15))
                     .foregroundStyle(.secondary)
             }
             Spacer()
         }
         .frame(minHeight: DesignTokens.minCardRowHeight)
         .padding(DesignTokens.paddingMedium)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+        .background(Color.brandSecondaryBackground, in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+        .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
     }
 }

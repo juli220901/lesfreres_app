@@ -68,33 +68,41 @@ private struct ProductCardView: View {
     let product: Product
 
     var body: some View {
-        HStack(spacing: DesignTokens.paddingMedium) {
+        HStack(spacing: 0) {
             RemoteImageView(fileName: product.image.first ?? "", storageFolder: "products")
-                .frame(width: 80, height: 80)
-                .clipShape(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusImage))
+                .frame(width: 110, height: 110)
+                .clipped()
+                .overlay(alignment: .trailing) {
+                    Rectangle()
+                        .fill(Color.brandPrimary)
+                        .frame(width: 2)
+                }
 
             VStack(alignment: .leading, spacing: 6) {
                 Text(product.name)
-                    .font(.headline)
+                    .font(.custom("CourierNewPS-BoldMT", size: 17))
                 if product.sale {
                     HStack(spacing: 4) {
                         Text(String(format: "%.2f €", product.cost))
-                            .font(.subheadline)
+                            .font(.custom("CourierNewPSMT", size: 15))
                             .strikethrough()
                             .foregroundStyle(.secondary)
                         Text(String(format: "%.2f €", product.saleCost))
-                            .font(.subheadline.weight(.semibold))
+                            .font(.custom("CourierNewPS-BoldMT", size: 15))
                             .foregroundStyle(.red)
                     }
                 } else {
                     Text(String(format: "%.2f €", product.cost))
-                        .font(.subheadline.weight(.semibold))
+                        .font(.custom("CourierNewPS-BoldMT", size: 15))
                 }
             }
-            Spacer()
+            .padding(DesignTokens.paddingMedium)
+            
+            Spacer(minLength: 0)
         }
-        .frame(minHeight: DesignTokens.minProductRowHeight)
-        .padding(DesignTokens.paddingMedium)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+        .frame(height: 110)
+        .background(Color.brandSecondaryBackground)
+        .clipShape(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+        .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
     }
 }

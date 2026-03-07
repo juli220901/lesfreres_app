@@ -14,9 +14,9 @@ enum DesignTokens {
     static let paddingLarge: CGFloat = 24
 
     // MARK: - Corner radius
-    static let cornerRadiusCard: CGFloat = 12
-    static let cornerRadiusButton: CGFloat = 16
-    static let cornerRadiusImage: CGFloat = 14
+    static let cornerRadiusCard: CGFloat = 4
+    static let cornerRadiusButton: CGFloat = 4
+    static let cornerRadiusImage: CGFloat = 4
 
     // MARK: - Touch targets
     static let minTouchHeight: CGFloat = 44

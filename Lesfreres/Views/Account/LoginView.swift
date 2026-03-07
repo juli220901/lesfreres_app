@@ -24,10 +24,10 @@ struct LoginView: View {
                         .foregroundStyle(.secondary)
                     
                     Text("Einloggen")
-                        .font(.largeTitle.bold())
+                        .font(.custom("CourierNewPS-BoldMT", size: 34))
                     
                     Text("Melden Sie sich an, um Ihre Ketten zu speichern")
-                        .font(.subheadline)
+                        .font(.custom("CourierNewPSMT", size: 15))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
@@ -85,8 +85,7 @@ struct LoginView: View {
                         Text("Einloggen")
                     }
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                .buttonStyle(PrimaryButtonStyle())
                 .disabled(email.isEmpty || password.isEmpty || authStore.isLoading)
                 
                 // Removed Password Reset from here

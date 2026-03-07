@@ -30,12 +30,12 @@ struct FeedPostCard: View {
                     .foregroundStyle(.secondary)
                 
                 Text(post.authorUsername)
-                    .font(.subheadline.bold())
+                    .font(.custom("CourierNewPS-BoldMT", size: 15))
                 
                 Spacer()
                 
                 Text(timeAgoString(from: post.timestamp))
-                    .font(.caption)
+                    .font(.custom("CourierNewPSMT", size: 12))
                     .foregroundStyle(.tertiary)
             }
             .padding(.horizontal, DesignTokens.paddingMedium)
@@ -58,6 +58,7 @@ struct FeedPostCard: View {
                             image
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
+                                .border(Color.brandPrimary, width: 2)
                         case .failure:
                             Rectangle()
                                 .fill(Color(.secondarySystemGroupedBackground))
@@ -108,7 +109,7 @@ struct FeedPostCard: View {
             // Caption (if present)
             if let caption = post.caption, !caption.isEmpty {
                 Text(caption)
-                    .font(.subheadline)
+                    .font(.custom("CourierNewPSMT", size: 15))
                     .padding(.horizontal, DesignTokens.paddingMedium)
                     .padding(.top, DesignTokens.paddingSmall)
             }
@@ -126,7 +127,7 @@ struct FeedPostCard: View {
                             .symbolEffect(.bounce, value: post.likedByCurrentUser)
                         
                         Text("\(post.likeCount)")
-                            .font(.subheadline)
+                            .font(.custom("CourierNewPSMT", size: 15))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -145,7 +146,7 @@ struct FeedPostCard: View {
                             .font(.title3)
                         
                         Text("\(post.commentCount)")
-                            .font(.subheadline)
+                            .font(.custom("CourierNewPSMT", size: 15))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -156,9 +157,9 @@ struct FeedPostCard: View {
             .padding(.horizontal, DesignTokens.paddingMedium)
             .padding(.vertical, DesignTokens.paddingSmall)
         }
-        .background(Color(.systemBackground))
+        .background(Color.brandSecondaryBackground)
         .clipShape(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
-        .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
+        .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
         .sheet(isPresented: $showComments) {
             CommentsView(post: $post)
         }

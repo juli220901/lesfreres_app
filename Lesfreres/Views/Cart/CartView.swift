@@ -132,7 +132,8 @@ struct CartView: View {
                         }
                     }
                     .padding(DesignTokens.paddingMedium)
-                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+                    .background(Color.brandSecondaryBackground, in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+                    .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
                     .padding(.horizontal)
 
                     Button {
@@ -140,11 +141,11 @@ struct CartView: View {
                         Task { await startCheckout() }
                     } label: {
                         Text("Bezahlen")
-                            .font(.headline)
+                            .font(.custom("CourierNewPS-BoldMT", size: 17))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 8)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(PrimaryButtonStyle())
                     .disabled(cartStore.items.isEmpty || isLoading)
                     .padding(.horizontal)
                     .padding(.bottom, 8)
@@ -261,9 +262,9 @@ struct CartView: View {
                                 if let size = item.selectedSize {
                                     Text("•")
                                     if Double(size) != nil {
-                                        Text("Größe: \(size) cm")
+                                        Text("\(size) cm")
                                     } else {
-                                        Text("Größe: \(size)")
+                                        Text("\(size)")
                                     }
                                 } else if !item.product.dots.isEmpty {
                                     let length = item.product.dots.compactMap { $0.length }.reduce(0, +)
@@ -320,25 +321,23 @@ struct CartView: View {
             // Ketten-Perlen-Vorschau für personalisierte Ketten
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 0) {
-                    ForEach(Array(design.dots.enumerated()), id: \.offset) { _, dot in
+                    ForEach(design.dots) { dot in
                         RemoteImageView(fileName: dot.bead.image, storageFolder: "beads")
                             .frame(
-                                width: dot.bead.sizeX * 18,
-                                height: dot.bead.sizeY * 18
+                                width: dot.bead.sizeX * 35,
+                                height: dot.bead.sizeY * 35
                             )
                     }
                 }
-                .frame(height: 56)
             }
             .frame(width: 56, height: 56)
-            .background(Color(.systemGray6))
-            .disabled(true)
         } else {
             Image(systemName: "link")
                 .font(.title)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color(.systemGray5))
+                .background(Color.brandSecondaryBackground)
+                .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusImage).stroke(Color.brandPrimary, lineWidth: 2))
         }
     }
 

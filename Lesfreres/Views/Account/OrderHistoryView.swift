@@ -48,10 +48,10 @@ struct OrderHistoryView: View {
             // Header
             HStack {
                 Text(formatDate(order.timestamp))
-                    .font(.subheadline.bold())
+                    .font(.custom("CourierNewPS-BoldMT", size: 15))
                 Spacer()
                 Text(order.processed == "yes" ? "Bearbeitet" : "In Bearbeitung")
-                    .font(.caption.bold())
+                    .font(.custom("CourierNewPS-BoldMT", size: 12))
                     .foregroundStyle(order.processed == "yes" ? .green : .orange)
                     .textCase(.uppercase)
             }
@@ -64,13 +64,13 @@ struct OrderHistoryView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .top) {
                         Text("\(item.itemCount ?? 1)x")
-                            .font(.subheadline.bold())
+                            .font(.custom("CourierNewPS-BoldMT", size: 15))
                             .foregroundStyle(.secondary)
                         Text(item.description)
-                            .font(.subheadline)
+                            .font(.custom("CourierNewPSMT", size: 15))
                         Spacer()
                         Text(String(format: "%.2f €", item.costItem * Double(item.itemCount ?? 1)))
-                            .font(.subheadline.bold())
+                            .font(.custom("CourierNewPS-BoldMT", size: 15))
                     }
                     
                     if item.description == "Personalisierte Kette", let dots = item.allDots, !dots.isEmpty {
@@ -154,8 +154,11 @@ struct OrderHistoryView: View {
         .padding()
         .background(
             RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
-                .fill(Color(.secondarySystemGroupedBackground))
-                .shadow(color: .black.opacity(0.05), radius: 5, y: 2)
+                .fill(Color.brandSecondaryBackground)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
+                .stroke(Color.brandPrimary, lineWidth: 2)
         )
     }
     

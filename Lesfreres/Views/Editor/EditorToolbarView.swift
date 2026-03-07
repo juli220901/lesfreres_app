@@ -39,7 +39,8 @@ struct EditorToolbarView: View {
         }
         .padding(.vertical, 8)
         .padding(.horizontal, DesignTokens.paddingMedium)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+        .background(Color.brandSecondaryBackground, in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+        .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
         .alert("Kette löschen?", isPresented: $showDeleteConfirmation) {
             Button("Abbrechen", role: .cancel) {}
             Button("Löschen", role: .destructive) {

@@ -68,7 +68,7 @@ struct FeedView: View {
                 .foregroundStyle(.secondary)
             
             Text("Noch keine Posts")
-                .font(.title3.bold())
+                .font(.custom("CourierNewPS-BoldMT", size: 20))
             
             Text("Hier werden bald Bilder erscheinen.")
                 .font(.subheadline)
@@ -84,7 +84,7 @@ struct FeedView: View {
             } label: {
                 Label("Testdaten laden", systemImage: "arrow.down.circle")
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(PrimaryButtonStyle())
             .padding(.top, DesignTokens.paddingMedium)
         }
         .padding(.top, 100)

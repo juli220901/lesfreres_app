@@ -12,11 +12,17 @@ import SwiftUI
 struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            .font(.custom("CourierNewPSMT", size: 16))
             .frame(maxWidth: .infinity)
             .frame(minHeight: DesignTokens.minTouchHeight)
-            .background(Color.accentColor, in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusButton))
-            .foregroundStyle(.white)
+            .background(Color.brandPrimary, in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusButton))
+            .overlay(
+                RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusButton)
+                    .stroke(Color.brandPrimary, lineWidth: 2)
+            )
+            .foregroundStyle(Color.brandInverted)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .opacity(configuration.isPressed ? 0.8 : 1.0)
             .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
     }
 }
@@ -26,15 +32,17 @@ struct PrimaryButtonStyle: ButtonStyle {
 struct SecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            .font(.custom("CourierNewPSMT", size: 16))
             .frame(maxWidth: .infinity)
             .frame(minHeight: DesignTokens.minTouchHeight)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusButton))
-            .foregroundStyle(.primary)
+            .background(Color.brandBackground, in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusButton))
+            .foregroundStyle(Color.brandPrimary)
             .overlay(
                 RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusButton)
-                    .stroke(Color.accentColor, lineWidth: 1.5)
+                    .stroke(Color.brandPrimary, lineWidth: 2)
             )
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .opacity(configuration.isPressed ? 0.8 : 1.0)
             .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
     }
 }
@@ -45,14 +53,18 @@ struct CategoryPillStyle: ButtonStyle {
     var isSelected: Bool
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.subheadline.weight(.medium))
+            .font(.custom("CourierNewPSMT", size: 15))
             .padding(.horizontal, DesignTokens.paddingMedium)
             .padding(.vertical, DesignTokens.paddingSmall)
             .background(
-                isSelected ? Color.accentColor : Color(.tertiarySystemFill),
+                isSelected ? Color.brandPrimary : Color.brandBackground,
                 in: Capsule()
             )
-            .foregroundStyle(isSelected ? .white : .primary)
+            .overlay(
+                Capsule()
+                    .stroke(Color.brandPrimary, lineWidth: 2)
+            )
+            .foregroundStyle(isSelected ? Color.brandInverted : Color.brandPrimary)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.easeInOut(duration: 0.12), value: configuration.isPressed)
     }
@@ -65,7 +77,11 @@ struct CardStyleModifier: ViewModifier {
         content
             .padding(DesignTokens.paddingMedium)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+            .background(Color.brandSecondaryBackground, in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
+            .overlay(
+                RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
+                    .stroke(Color.brandPrimary, lineWidth: 2)
+            )
     }
 }
 
