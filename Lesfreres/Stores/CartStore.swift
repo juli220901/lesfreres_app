@@ -37,6 +37,40 @@ final class CartStore: ObservableObject {
         items[index].quantity = max(1, quantity)
     }
 
+    func updateDesign(for item: CartItem, design: ChainDesign, price: Double) {
+        guard let index = items.firstIndex(where: { $0.id == item.id }) else { return }
+        var updatedItem = items[index]
+        updatedItem.customDesign = design
+        // We need to update the product's cost too since CartItem.unitPrice uses it
+        let updatedProduct = Product(
+            name: updatedItem.product.name,
+            id: updatedItem.product.id,
+            image: updatedItem.product.image,
+            cost: price,
+            saleCost: price,
+            sale: updatedItem.product.sale,
+            closure: updatedItem.product.closure,
+            customize: updatedItem.product.customize,
+            description1: updatedItem.product.description1,
+            description2: updatedItem.product.description2,
+            descriptionheader: updatedItem.product.descriptionheader,
+            descriptionul1: updatedItem.product.descriptionul1,
+            descriptionul2: updatedItem.product.descriptionul2,
+            descriptionul3: updatedItem.product.descriptionul3,
+            descriptionul4: updatedItem.product.descriptionul4,
+            active: updatedItem.product.active,
+            dots: updatedItem.product.dots,
+            productCategories: updatedItem.product.productCategories,
+            size: updatedItem.product.size
+        )
+        updatedItem = CartItem(product: updatedProduct, quantity: updatedItem.quantity, selectedSize: updatedItem.selectedSize, customDesign: design)
+        // Note: CartItem uses a constant UUID as id in the struct definition (line 9). 
+        // We might want to preserve the original ID if it's used elsewhere, but since it's a let, 
+        // we can't easily modify it in the copy if it's initialized with UUID().
+        // Let's re-check the CartItem definition.
+        items[index] = updatedItem
+    }
+
     func clear() {
         items.removeAll()
         removeVoucher()

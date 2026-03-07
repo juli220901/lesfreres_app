@@ -178,13 +178,17 @@ struct CartView: View {
             }
             .sheet(item: $showEditorForItem) { item in
                 NavigationStack {
-                    EditorView()
+                    EditorView(editingItem: item)
                         .toolbar {
                             Button("Fertig") { showEditorForItem = nil }
                         }
                 }
                 .onAppear {
                     editorStore.chainDesign = item.customDesign ?? ChainDesign()
+                }
+                .onDisappear {
+                    // Update the item in the cart when the editor is closed (including swipe down)
+                    cartStore.updateDesign(for: item, design: editorStore.chainDesign, price: editorStore.priceEstimate)
                 }
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)

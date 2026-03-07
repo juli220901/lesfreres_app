@@ -72,11 +72,6 @@ private struct ProductCardView: View {
             RemoteImageView(fileName: product.image.first ?? "", storageFolder: "products")
                 .frame(width: 110, height: 110)
                 .clipped()
-                .overlay(alignment: .trailing) {
-                    Rectangle()
-                        .fill(Color.brandPrimary)
-                        .frame(width: 2)
-                }
 
             VStack(alignment: .leading, spacing: 6) {
                 Text(product.name)

@@ -10,6 +10,7 @@ struct EditorView: View {
     @EnvironmentObject private var editorStore: EditorStore
     @EnvironmentObject private var cartStore: CartStore
     @EnvironmentObject private var authStore: AuthStore
+    var editingItem: CartItem? = nil
     @State private var insertIndex: Int? = nil
     @State private var saveMessage: String?
     @State private var draggedBeadID: UUID? = nil
@@ -174,28 +175,30 @@ struct EditorView: View {
                         return true
                     }
                 } else {
-                    HStack(spacing: DesignTokens.paddingSmall) {
-                        Button("Design speichern") {
-                            Haptics.tap()
-                            Task {
-                                guard let userId = authStore.currentUser?.uid else {
-                                    saveMessage = "Bitte zuerst einloggen."
-                                    return
+                    if editingItem == nil {
+                        HStack(spacing: DesignTokens.paddingSmall) {
+                            Button("Design speichern") {
+                                Haptics.tap()
+                                Task {
+                                    guard let userId = authStore.currentUser?.uid else {
+                                        saveMessage = "Bitte zuerst einloggen."
+                                        return
+                                    }
+                                    await FirebaseService.shared.saveChain(design: editorStore.chainDesign, userId: userId)
+                                    saveMessage = "Design gespeichert."
                                 }
-                                await FirebaseService.shared.saveChain(design: editorStore.chainDesign, userId: userId)
-                                saveMessage = "Design gespeichert."
                             }
-                        }
-                        .buttonStyle(SecondaryButtonStyle())
+                            .buttonStyle(SecondaryButtonStyle())
 
-                        Button("In den Warenkorb") {
-                            Haptics.tap()
-                            cartStore.add(product: customProduct, quantity: 1, size: nil, design: editorStore.chainDesign)
+                            Button("In den Warenkorb") {
+                                Haptics.tap()
+                                cartStore.add(product: customProduct, quantity: 1, size: nil, design: editorStore.chainDesign)
+                            }
+                            .buttonStyle(PrimaryButtonStyle())
                         }
-                        .buttonStyle(PrimaryButtonStyle())
+                        .padding(.horizontal)
+                        .padding(.bottom, DesignTokens.paddingSmall)
                     }
-                    .padding(.horizontal)
-                    .padding(.bottom, DesignTokens.paddingSmall)
                 }
 
                 if let saveMessage {
