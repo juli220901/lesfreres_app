@@ -147,9 +147,11 @@ struct ProfileView: View {
                                 tileView(title: "Feed", icon: "photo.stack", color: .blue)
                             }
                             
-                            // Store Credit (Tile version)
-                            if storeCreditBalance > 0 {
-                                tileView(title: String(format: "%.2f €", storeCreditBalance), icon: "star.bubble.fill", color: .orange)
+                            // Own Chain
+                            Button {
+                                appState.selectedTab = 2
+                            } label: {
+                                tileView(title: "Eigene Kette", icon: "wand.and.stars", color: .pink)
                             }
                             
                             // Orders
@@ -166,11 +168,9 @@ struct ProfileView: View {
                                 tileView(title: "Zum Shop", icon: "bag.fill", color: .purple)
                             }
                             
-                            // New Chain
-                            Button {
-                                appState.selectedTab = 2
-                            } label: {
-                                tileView(title: "Neue Kette", icon: "wand.and.stars", color: .pink)
+                            // Store Credit (Tile version)
+                            if storeCreditBalance > 0 {
+                                tileView(title: String(format: "%.2f €", storeCreditBalance), icon: "star.bubble.fill", color: .orange)
                             }
                             
                             // Posts
