@@ -133,12 +133,7 @@ struct CartView: View {
                         }
                     }
                     .padding(DesignTokens.paddingMedium)
-                    .background(
-                        RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
-                            .fill(Color.white.opacity(0.1))
-                            .background(.ultraThinMaterial)
-                    )
-                    .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.primary.opacity(0.1), lineWidth: 0.5))
+                    .glassCardBackground()
                     .padding(.horizontal)
 
                     Button {

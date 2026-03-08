@@ -93,8 +93,8 @@ struct BrandedBackgroundModifier: ViewModifier {
     
     func body(content: Content) -> some View {
         ZStack {
-            // Base background color (Pure black in dark mode)
-            (colorScheme == .dark ? Color.black : Color.white)
+            // Base background color (Pure black in dark mode, slight off-white in light)
+            (colorScheme == .dark ? Color.black : Color(white: 0.98))
                 .ignoresSafeArea()
             
             // Background Tile Pattern
@@ -123,13 +123,29 @@ struct BackgroundPatternModifier: ViewModifier {
         if colorScheme == .dark {
             content
                 .colorInvert() // White BG -> Black, Black Text -> White
-                .opacity(0.6) // Balanced pattern for dark mode
-                .blendMode(.plusLighter) // Ensures it glows subtly on black
+                .opacity(0.9) // Stronger pattern for dark mode
+                .blendMode(.screen) // More visible on black background
         } else {
             content
-                .opacity(1.0) // Maximum contrast for light mode visibility
+                .opacity(0.85) // Slightly softer to not clash with text
                 .blendMode(.multiply) // Black text darkens the white BG
         }
+    }
+}
+
+// MARK: - Glassmorphic Card Modifier
+
+struct GlassCardModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .background {
+                RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
+                    .fill(Color.primary.opacity(0.1))
+            }
+            .overlay(
+                RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
+                    .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
+            )
     }
 }
 
@@ -140,5 +156,9 @@ extension View {
     
     func cardStyle() -> some View {
         modifier(CardStyleModifier())
+    }
+    
+    func glassCardBackground() -> some View {
+        modifier(GlassCardModifier())
     }
 }

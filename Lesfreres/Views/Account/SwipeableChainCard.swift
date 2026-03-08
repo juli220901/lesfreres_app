@@ -76,8 +76,6 @@ struct SwipeableChainCard: View {
                 
                 Spacer()
                 
-
-                
                 Button {
                     onAddToCart()
                 } label: {
@@ -110,14 +108,14 @@ struct SwipeableChainCard: View {
                 Spacer()
                 
                 Text(String(format: "%.1f cm", chain.dots.reduce(0) { $0 + $1.length }))
-                    .font(.custom("CourierNewPSMT", size: 12))
-                    .foregroundStyle(.secondary)
+                    .font(.custom("CourierNewPS-BoldMT", size: 14))
+                    .foregroundStyle(.primary)
             }
         }
+        .padding(DesignTokens.paddingMedium)
         .background(
             RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
-                .fill(Color.white.opacity(0.1))
-                .background(.ultraThinMaterial)
+                .fill(Color.brandBackground)
                 .overlay(
                     RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
                         .fill(deleteOverlayColor)

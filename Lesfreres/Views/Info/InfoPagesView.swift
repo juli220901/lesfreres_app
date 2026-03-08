@@ -75,20 +75,9 @@ private struct InfoDetailView: View {
         .padding(.vertical, isFooter ? DesignTokens.paddingSmall : DesignTokens.paddingSmall + 4)
         .padding(.horizontal, isFooter ? 0 : DesignTokens.paddingMedium)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            isFooter ? Color.clear : Color.white.opacity(0.1),
-            in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
-        )
         .background {
             if !isFooter {
-                RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
-                    .fill(.ultraThinMaterial)
-            }
-        }
-        .overlay {
-            if !isFooter {
-                RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
-                    .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
+                Color.clear.glassCardBackground()
             }
         }
     }

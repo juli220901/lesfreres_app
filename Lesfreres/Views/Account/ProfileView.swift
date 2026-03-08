@@ -9,6 +9,7 @@ struct ProfileView: View {
     @Environment(\.colorScheme) var colorScheme
     @EnvironmentObject private var authStore: AuthStore
     @EnvironmentObject private var appState: AppState
+    @EnvironmentObject private var editorStore: EditorStore
     @State private var recentChains: [SavedChain] = []
     @State private var isLoadingChains = true
     @State private var storeCreditBalance: Double = 0.0
@@ -74,12 +75,7 @@ struct ProfileView: View {
                                     .foregroundStyle(.secondary)
                             }
                             .padding()
-                            .background(Color.white.opacity(0.1))
-                            .cornerRadius(20)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 20)
-                                    .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
-                            )
+                            .glassCardBackground()
                         }
                         .buttonStyle(.plain)
                         .padding(.horizontal)
@@ -104,36 +100,35 @@ struct ProfileView: View {
                                 ScrollView(.horizontal, showsIndicators: false) {
                                     HStack(spacing: 16) {
                                         ForEach(recentChains) { chain in
-                                            VStack(alignment: .leading, spacing: 8) {
-                                                // Preview image
-                                                ScrollView(.horizontal, showsIndicators: false) {
-                                                    HStack(spacing: 0) {
-                                                        ForEach(Array(chain.dots.enumerated()), id: \.offset) { _, dot in
-                                                            RemoteImageView(fileName: dot.image, storageFolder: "beads")
-                                                                .frame(width: dot.sizeX * 12, height: dot.sizeY * 12)
+                                            Button {
+                                                openInEditor(chain)
+                                            } label: {
+                                                VStack(alignment: .leading, spacing: 8) {
+                                                    // Preview image
+                                                    ScrollView(.horizontal, showsIndicators: false) {
+                                                        HStack(spacing: 0) {
+                                                            ForEach(Array(chain.dots.enumerated()), id: \.offset) { _, dot in
+                                                                RemoteImageView(fileName: dot.image, storageFolder: "beads")
+                                                                    .frame(width: dot.sizeX * 12, height: dot.sizeY * 12)
+                                                            }
                                                         }
                                                     }
+                                                    .frame(height: 30)
+                                                    .disabled(true)
+                                                    
+                                                    Text(chain.name)
+                                                        .font(.caption)
+                                                        .fontWeight(.bold)
+                                                        .lineLimit(1)
+                                                    
+                                                    Text(String(format: "%.2f €", chain.calculatedCost))
+                                                        .font(.system(size: 10, weight: .semibold))
+                                                        .foregroundStyle(.secondary)
                                                 }
-                                                .frame(height: 30)
-                                                .disabled(true)
-                                                
-                                                Text(chain.name)
-                                                    .font(.caption)
-                                                    .fontWeight(.bold)
-                                                    .lineLimit(1)
-                                                
-                                                Text(String(format: "%.2f €", chain.calculatedCost))
-                                                    .font(.system(size: 10, weight: .semibold))
-                                                    .foregroundStyle(.secondary)
+                                                .padding(12)
+                                                .glassCardBackground()
                                             }
-                                            .padding(12)
-                                            .frame(width: 120)
-                                            .background(Color.white.opacity(0.1))
-                                            .cornerRadius(16)
-                                            .overlay(
-                                                RoundedRectangle(cornerRadius: 16)
-                                                    .stroke(Color.white.opacity(0.1), lineWidth: 0.5)
-                                            )
+                                            .buttonStyle(.plain)
                                         }
                                     }
                                     .padding(.horizontal)
@@ -271,12 +266,7 @@ struct ProfileView: View {
         }
         .frame(maxWidth: .infinity)
         .frame(height: 120)
-        .background(Color.white.opacity(0.1))
-        .cornerRadius(24)
-        .overlay(
-            RoundedRectangle(cornerRadius: 24)
-                .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
-        )
+        .glassCardBackground()
         .shadow(color: Color.black.opacity(0.03), radius: 8, x: 0, y: 4)
     }
     
@@ -291,12 +281,25 @@ struct ProfileView: View {
                 .foregroundStyle(.secondary)
         }
         .padding()
-        .background(Color.white.opacity(0.1))
-        .cornerRadius(16)
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
+        .glassCardBackground()
+    }
+    
+    private func openInEditor(_ chain: SavedChain) {
+        var chainDots: [ChainDot] = []
+        
+        for savedDot in chain.dots {
+            if let bead = editorStore.beads.first(where: { $0.image == savedDot.image }) {
+                chainDots.append(ChainDot(bead: bead))
+            }
+        }
+        
+        editorStore.chainDesign = ChainDesign(
+            name: chain.name,
+            dots: chainDots,
+            closureType: ClosureType(rawValue: chain.closure) ?? .silver
         )
+        
+        appState.selectedTab = 2
     }
     
     private func loadRecentChains() async {

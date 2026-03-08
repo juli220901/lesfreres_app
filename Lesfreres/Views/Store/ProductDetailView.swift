@@ -179,6 +179,7 @@ struct ProductDetailView: View {
                 .zIndex(100)
             }
         }
+        .brandedBackground()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .navigationBar)
     }
