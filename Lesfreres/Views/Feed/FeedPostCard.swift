@@ -74,7 +74,6 @@ struct FeedPostCard: View {
                             image
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
-                                .border(Color.brandPrimary, width: 2)
                         case .failure:
                             Rectangle()
                                 .fill(Color(.secondarySystemGroupedBackground))
