@@ -12,10 +12,13 @@ struct FeedPostCard: View {
     @EnvironmentObject private var editorStore: EditorStore
     @EnvironmentObject private var appState: AppState
     @Binding var post: FeedPost
+    var onDelete: (() -> Void)? = nil
+    
     @State private var showComments = false
     @State private var isLiking = false
     @State private var showLoginAlert = false
     @State private var showLikeAnimation = false // State for the heart animation
+    @State private var showDeleteConfirm = false
     
     private var hasChainData: Bool {
         post.chainDots != nil && !(post.chainDots?.isEmpty ?? true)
@@ -34,9 +37,22 @@ struct FeedPostCard: View {
                 
                 Spacer()
                 
+                // Show delete button for own posts
+                if authStore.currentUser?.uid == post.authorId {
+                    Button {
+                        showDeleteConfirm = true
+                    } label: {
+                        Image(systemName: "trash")
+                            .font(.subheadline)
+                            .foregroundStyle(.red)
+                            .padding(4)
+                    }
+                    .padding(.trailing, 4)
+                }
+                
                 Text(timeAgoString(from: post.timestamp))
                     .font(.custom("CourierNewPSMT", size: 12))
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.primary) // Maximized contrast (was .secondary/tertiary)
             }
             .padding(.horizontal, DesignTokens.paddingMedium)
             .padding(.vertical, DesignTokens.paddingSmall)
@@ -128,7 +144,7 @@ struct FeedPostCard: View {
                         
                         Text("\(post.likeCount)")
                             .font(.custom("CourierNewPSMT", size: 15))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.primary)
                     }
                 }
                 .disabled(isLiking)
@@ -147,7 +163,7 @@ struct FeedPostCard: View {
                         
                         Text("\(post.commentCount)")
                             .font(.custom("CourierNewPSMT", size: 15))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.primary)
                     }
                 }
                 .foregroundStyle(.primary)
@@ -167,6 +183,23 @@ struct FeedPostCard: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text("Melden Sie sich an, um zu liken und kommentieren.")
+        }
+        .confirmationDialog("Post löschen?", isPresented: $showDeleteConfirm, titleVisibility: .visible) {
+            Button("Löschen", role: .destructive) {
+                deletePost()
+            }
+            Button("Abbrechen", role: .cancel) { }
+        } message: {
+            Text("Möchtest du diesen Post wirklich unwiderruflich löschen?")
+        }
+    }
+    
+    private func deletePost() {
+        Task {
+            let success = await FirebaseService.shared.deletePost(postId: post.id, imageURL: post.imageURL)
+            if success {
+                onDelete?()
+            }
         }
     }
     

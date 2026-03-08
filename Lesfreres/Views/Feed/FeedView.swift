@@ -24,8 +24,12 @@ struct FeedView: View {
                         emptyStateView
                     } else {
                         ForEach($posts) { $post in
-                            FeedPostCard(post: $post)
-                                .padding(.bottom, DesignTokens.paddingMedium)
+                            FeedPostCard(post: $post) {
+                                withAnimation {
+                                    posts.removeAll { $0.id == post.id }
+                                }
+                            }
+                            .padding(.bottom, DesignTokens.paddingMedium)
                         }
                     }
                 }
