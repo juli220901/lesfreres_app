@@ -20,12 +20,7 @@ struct InfoPagesView: View {
                 }
             }
 
-            Section("App") {
-                NavigationLink("Checkout-Einstellungen") {
-                    SettingsView()
-                }
-                .simultaneousGesture(TapGesture().onEnded { Haptics.tap() })
-            }
+
         }
         .brandedBackground()
         .scrollContentBackground(.hidden)
