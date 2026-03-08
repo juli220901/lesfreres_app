@@ -85,7 +85,59 @@ struct CardStyleModifier: ViewModifier {
     }
 }
 
+
+// MARK: - Branded Background
+
+struct BrandedBackgroundModifier: ViewModifier {
+    @Environment(\.colorScheme) var colorScheme
+    
+    func body(content: Content) -> some View {
+        ZStack {
+            // Base background color (Pure black in dark mode)
+            (colorScheme == .dark ? Color.black : Color.white)
+                .ignoresSafeArea()
+            
+            // Background Tile Pattern
+            if let bgImage = ImageLoader.loadPlatformImage(named: "background.jpg", subdirectory: "Resources/images/startPage") {
+                #if os(macOS)
+                Image(nsImage: bgImage)
+                    .resizable(resizingMode: .tile)
+                    .modifier(BackgroundPatternModifier(colorScheme: colorScheme))
+                    .ignoresSafeArea()
+                #else
+                Image(uiImage: bgImage)
+                    .resizable(resizingMode: .tile)
+                    .modifier(BackgroundPatternModifier(colorScheme: colorScheme))
+                    .ignoresSafeArea()
+                #endif
+            }
+            
+            content
+        }
+    }
+}
+
+struct BackgroundPatternModifier: ViewModifier {
+    var colorScheme: ColorScheme
+    func body(content: Content) -> some View {
+        if colorScheme == .dark {
+            content
+                .colorInvert() // White BG -> Black, Black Text -> White
+                .opacity(0.6) // Balanced pattern for dark mode
+                .blendMode(.plusLighter) // Ensures it glows subtly on black
+        } else {
+            content
+                .opacity(1.0) // Maximum contrast for light mode visibility
+                .blendMode(.multiply) // Black text darkens the white BG
+        }
+    }
+}
+
 extension View {
+    func brandedBackground() -> some View {
+        modifier(BrandedBackgroundModifier())
+    }
+    
     func cardStyle() -> some View {
         modifier(CardStyleModifier())
     }

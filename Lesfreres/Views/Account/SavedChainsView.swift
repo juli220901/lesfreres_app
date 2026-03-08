@@ -31,6 +31,7 @@ struct SavedChainsView: View {
                 chainList
             }
         }
+        .brandedBackground()
         .navigationTitle("Gespeicherte Ketten")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {

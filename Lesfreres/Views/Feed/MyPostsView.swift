@@ -38,6 +38,7 @@ struct MyPostsView: View {
                 postsGrid
             }
         }
+        .brandedBackground()
         .navigationTitle("Meine Posts")
         .task {
             await loadPosts()

@@ -96,8 +96,12 @@ private struct ProductCardView: View {
             Spacer(minLength: 0)
         }
         .frame(height: 110)
-        .background(Color.brandSecondaryBackground)
+        .background(
+            RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
+                .fill(Color.white.opacity(0.1))
+                .background(.ultraThinMaterial)
+        )
         .clipShape(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
-        .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
+        .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.primary.opacity(0.1), lineWidth: 0.5))
     }
 }

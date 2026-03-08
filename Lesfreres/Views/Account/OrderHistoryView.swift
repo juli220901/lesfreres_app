@@ -33,6 +33,7 @@ struct OrderHistoryView: View {
                 }
             }
         }
+        .brandedBackground()
         .navigationTitle("Deine Bestellungen")
         .task {
             await loadOrders()
@@ -154,11 +155,12 @@ struct OrderHistoryView: View {
         .padding()
         .background(
             RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
-                .fill(Color.brandSecondaryBackground)
+                .fill(Color.white.opacity(0.1))
+                .background(.ultraThinMaterial)
         )
         .overlay(
             RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
-                .stroke(Color.brandPrimary, lineWidth: 2)
+                .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
         )
     }
     

@@ -35,6 +35,7 @@ struct CartView: View {
                         }
                     }
                     .listStyle(.insetGrouped)
+                    .scrollContentBackground(.hidden)
 
                     VStack(spacing: DesignTokens.paddingSmall) {
                         // Voucher input or applied voucher
@@ -132,8 +133,12 @@ struct CartView: View {
                         }
                     }
                     .padding(DesignTokens.paddingMedium)
-                    .background(Color.brandSecondaryBackground, in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
-                    .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
+                    .background(
+                        RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
+                            .fill(Color.white.opacity(0.1))
+                            .background(.ultraThinMaterial)
+                    )
+                    .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.primary.opacity(0.1), lineWidth: 0.5))
                     .padding(.horizontal)
 
                     Button {
@@ -152,6 +157,7 @@ struct CartView: View {
                 }
             }
             .navigationTitle("Warenkorb")
+            .brandedBackground()
             .overlay {
                 if isLoading {
                     ZStack {

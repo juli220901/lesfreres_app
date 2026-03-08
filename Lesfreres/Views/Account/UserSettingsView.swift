@@ -113,6 +113,8 @@ struct UserSettingsView: View {
                 Text("Wenn du deinen Account löschst, werden alle deine Daten unwiderruflich gelöscht. Dies kann nicht rückgängig gemacht werden.")
             }
         }
+        .brandedBackground()
+        .scrollContentBackground(.hidden)
         .navigationTitle("Einstellungen")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {

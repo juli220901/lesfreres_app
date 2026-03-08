@@ -67,6 +67,7 @@ struct ShopRootView: View {
                     .navigationTitle("Filter")
                 } detail: {
                     ProductListView(category: selectedCategory, color: selectedColor)
+                        .brandedBackground()
                 }
             } else {
                 NavigationStack {
@@ -121,6 +122,7 @@ struct ShopRootView: View {
                                 Text("Farbe: \(selectedColor ?? "Alle")")
                             }
                         }
+                        .brandedBackground()
                 }
             }
         }

@@ -50,7 +50,7 @@ struct SwipeableChainCard: View {
                 .background(Color.red)
             }
             .clipShape(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard))
-            .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
+            .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.primary.opacity(0.1), lineWidth: 0.5))
             
             // Main card content
             cardContent
@@ -114,16 +114,16 @@ struct SwipeableChainCard: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .padding()
         .background(
             RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
-                .fill(Color.brandSecondaryBackground)
+                .fill(Color.white.opacity(0.1))
+                .background(.ultraThinMaterial)
                 .overlay(
                     RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
                         .fill(deleteOverlayColor)
                 )
         )
-        .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.brandPrimary, lineWidth: 2))
+        .overlay(RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard).stroke(Color.primary.opacity(0.1), lineWidth: 0.5))
     }
     
     // Red tint that increases as user swipes left

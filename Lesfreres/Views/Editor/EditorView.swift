@@ -208,6 +208,7 @@ struct EditorView: View {
                         .padding(.bottom, 4)
                 }
             }
+            .brandedBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(.hidden, for: .navigationBar)
             .onChange(of: editorStore.chainDesign.dots.count) { _, _ in

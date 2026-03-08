@@ -27,9 +27,10 @@ struct InfoPagesView: View {
                 .simultaneousGesture(TapGesture().onEnded { Haptics.tap() })
             }
         }
+        .brandedBackground()
+        .scrollContentBackground(.hidden)
         .navigationTitle("Info")
     }
-    
 }
 
 private struct InfoDetailView: View {
@@ -46,6 +47,7 @@ private struct InfoDetailView: View {
             .padding(.vertical, DesignTokens.paddingMedium)
             .padding(.bottom, DesignTokens.paddingLarge)
         }
+        .brandedBackground()
         .navigationTitle(page.title)
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -74,8 +76,20 @@ private struct InfoDetailView: View {
         .padding(.horizontal, isFooter ? 0 : DesignTokens.paddingMedium)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            isFooter ? Color.clear : Color(.secondarySystemGroupedBackground),
+            isFooter ? Color.clear : Color.white.opacity(0.1),
             in: RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
         )
+        .background {
+            if !isFooter {
+                RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
+                    .fill(.ultraThinMaterial)
+            }
+        }
+        .overlay {
+            if !isFooter {
+                RoundedRectangle(cornerRadius: DesignTokens.cornerRadiusCard)
+                    .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
+            }
+        }
     }
 }

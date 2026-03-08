@@ -16,62 +16,42 @@ struct ProfileView: View {
     
     var body: some View {
         NavigationStack {
-            ZStack {
-                // Base background color (Pure black in dark mode)
-                (colorScheme == .dark ? Color.black : Color.white)
-                    .ignoresSafeArea()
-                
-                // Background Tile Pattern (matches website)
-                if let bgImage = ImageLoader.loadPlatformImage(named: "background.jpg", subdirectory: "Resources/images/startPage") {
-                    #if os(macOS)
-                    Image(nsImage: bgImage)
-                        .resizable(resizingMode: .tile)
-                        .modifier(BackgroundPatternModifier(colorScheme: colorScheme))
-                        .ignoresSafeArea()
-                    #else
-                    Image(uiImage: bgImage)
-                        .resizable(resizingMode: .tile)
-                        .modifier(BackgroundPatternModifier(colorScheme: colorScheme))
-                        .ignoresSafeArea()
-                    #endif
-                }
-                
-                List {
-                    // Header with Large Title and Logo
-                    Section {
-                        GeometryReader { geo in
-                            let minY = geo.frame(in: .named("profile_scroll")).minY
-                            HStack(alignment: .center, spacing: 20) { // Increased spacing
-                                Text("Mein Profil")
-                                    .font(.custom("CourierNewPS-BoldMT", size: 34))
-                                
-                                LocalImageView(name: "Logo.png", subdirectory: "Resources/images/startPage")
-                                    .frame(height: 32)
-                                    .modifier(ColorInvertModifier(active: colorScheme == .dark)) // Invert logo for dark mode
-                                    .offset(y: 2)
-                                
-                                Spacer()
-                            }
-                            .onChange(of: minY) { newValue in
-                                withAnimation(.easeInOut(duration: 0.2)) {
-                                    showInlineTitle = newValue < -20
+            ScrollView(showsIndicators: false) {
+                    VStack(spacing: 24) {
+                        // Header Spacer for GeometryReader tracking
+                        Color.clear.frame(height: 10)
+                            .background(
+                                GeometryReader { geo in
+                                    let minY = geo.frame(in: .named("profile_scroll")).minY
+                                    Color.clear.onChange(of: minY) { newValue in
+                                        withAnimation(.easeInOut(duration: 0.2)) {
+                                            showInlineTitle = newValue < -60
+                                        }
+                                    }
                                 }
-                            }
+                            )
+                        
+                        // Large Title and Logo (Top of Scroll)
+                        HStack(alignment: .center, spacing: 20) {
+                            Text("Mein Profil")
+                                .font(.custom("CourierNewPS-BoldMT", size: 34))
+                            
+                            LocalImageView(name: "Logo.png", subdirectory: "Resources/images/startPage")
+                                .frame(height: 32)
+                                .modifier(ColorInvertModifier(active: colorScheme == .dark))
+                                .offset(y: 2)
+                            
+                            Spacer()
                         }
-                        .frame(height: 50)
-                        .padding(.top, 8)
-                    }
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-                    
-                    // User Info Section
-                    Section {
+                        .padding(.horizontal)
+                        
+                        // User Info Card
                         NavigationLink {
                             UserSettingsView()
                         } label: {
-                            HStack(spacing: DesignTokens.paddingMedium) {
+                            HStack(spacing: 16) {
                                 Image(systemName: "person.circle.fill")
-                                    .font(.system(size: 50))
+                                    .font(.system(size: 60))
                                     .foregroundStyle(.secondary)
                                 
                                 VStack(alignment: .leading, spacing: 4) {
@@ -88,114 +68,160 @@ struct ProfileView: View {
                                             .foregroundStyle(.secondary)
                                     }
                                 }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
                             }
-                            .padding(.vertical, DesignTokens.paddingSmall)
+                            .padding()
+                            .background(Color.white.opacity(0.1))
+                            .cornerRadius(20)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 20)
+                                    .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
+                            )
                         }
-                    }
-                    .listRowBackground(Color.white.opacity(colorScheme == .dark ? 0.1 : 0.5).background(.ultraThinMaterial))
-                    
-                    // Store Credit Section
-                    if storeCreditBalance > 0 {
-                        Section {
-                            HStack {
-                                Label("Verfügbares Guthaben", systemImage: "star.circle.fill")
-                                    .foregroundStyle(.orange)
-                                Spacer()
-                                Text(String(format: "%.2f €", storeCreditBalance))
-                                    .fontWeight(.bold)
-                            }
-                        }
-                        .listRowBackground(Color.white.opacity(colorScheme == .dark ? 0.1 : 0.5).background(.ultraThinMaterial))
-                    }
-                    
-                    // Recent Chains Section
-                    Section {
-                        if isLoadingChains {
-                            HStack {
-                                Spacer()
-                                ProgressView()
-                                Spacer()
-                            }
-                        } else if recentChains.isEmpty {
-                            Text("Keine gespeicherten Ketten")
-                                .foregroundStyle(.secondary)
-                        } else {
-                            ForEach(recentChains) { chain in
-                                NavigationLink {
-                                    SavedChainsView()
-                                } label: {
-                                    chainRow(chain)
+                        .buttonStyle(.plain)
+                        .padding(.horizontal)
+                        
+                        // Recent Chains Dashboard (if any)
+                        if !recentChains.isEmpty {
+                            VStack(alignment: .leading, spacing: 12) {
+                                HStack {
+                                    Text("Meine Ketten")
+                                        .font(.headline)
+                                    Spacer()
+                                    NavigationLink {
+                                        SavedChainsView()
+                                    } label: {
+                                        Text("Alle")
+                                            .font(.subheadline)
+                                            .foregroundStyle(.blue)
+                                    }
+                                }
+                                .padding(.horizontal)
+                                
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    HStack(spacing: 16) {
+                                        ForEach(recentChains) { chain in
+                                            VStack(alignment: .leading, spacing: 8) {
+                                                // Preview image
+                                                ScrollView(.horizontal, showsIndicators: false) {
+                                                    HStack(spacing: 0) {
+                                                        ForEach(Array(chain.dots.enumerated()), id: \.offset) { _, dot in
+                                                            RemoteImageView(fileName: dot.image, storageFolder: "beads")
+                                                                .frame(width: dot.sizeX * 12, height: dot.sizeY * 12)
+                                                        }
+                                                    }
+                                                }
+                                                .frame(height: 30)
+                                                .disabled(true)
+                                                
+                                                Text(chain.name)
+                                                    .font(.caption)
+                                                    .fontWeight(.bold)
+                                                    .lineLimit(1)
+                                                
+                                                Text(String(format: "%.2f €", chain.calculatedCost))
+                                                    .font(.system(size: 10, weight: .semibold))
+                                                    .foregroundStyle(.secondary)
+                                            }
+                                            .padding(12)
+                                            .frame(width: 120)
+                                            .background(Color.white.opacity(0.1))
+                                            .cornerRadius(16)
+                                            .overlay(
+                                                RoundedRectangle(cornerRadius: 16)
+                                                    .stroke(Color.white.opacity(0.1), lineWidth: 0.5)
+                                            )
+                                        }
+                                    }
+                                    .padding(.horizontal)
                                 }
                             }
                         }
                         
-                        NavigationLink {
-                            SavedChainsView()
-                        } label: {
-                            Label("Alle Ketten anzeigen", systemImage: "arrow.right.circle")
+                        LazyVGrid(columns: [
+                            GridItem(.flexible(), spacing: 16),
+                            GridItem(.flexible(), spacing: 16)
+                        ], spacing: 16) {
+                            // Feed / Discover
+                            NavigationLink {
+                                FeedView()
+                            } label: {
+                                tileView(title: "Feed", icon: "photo.stack", color: .blue)
+                            }
+                            
+                            // Store Credit (Tile version)
+                            if storeCreditBalance > 0 {
+                                tileView(title: String(format: "%.2f €", storeCreditBalance), icon: "star.bubble.fill", color: .orange)
+                            }
+                            
+                            // Orders
+                            NavigationLink {
+                                OrderHistoryView()
+                            } label: {
+                                tileView(title: "Bestellungen", icon: "shippingbox.fill", color: .green)
+                            }
+                            
+                            // Shop
+                            Button {
+                                appState.selectedTab = 1
+                            } label: {
+                                tileView(title: "Zum Shop", icon: "bag.fill", color: .purple)
+                            }
+                            
+                            // New Chain
+                            Button {
+                                appState.selectedTab = 2
+                            } label: {
+                                tileView(title: "Neue Kette", icon: "wand.and.stars", color: .pink)
+                            }
+                            
+                            // Posts
+                            NavigationLink {
+                                MyPostsView()
+                            } label: {
+                                tileView(title: "Meine Posts", icon: "photo.on.rectangle.angled", color: .orange)
+                            }
+                            
+                            // Settings
+                            NavigationLink {
+                                UserSettingsView()
+                            } label: {
+                                tileView(title: "Settings", icon: "gearshape.fill", color: .gray)
+                            }
                         }
-                    } header: {
-                        Text("Meine Ketten")
-                    }
-                    .listRowBackground(Color.white.opacity(colorScheme == .dark ? 0.1 : 0.5).background(.ultraThinMaterial))
-                    
-                    // Orders Section
-                    Section {
-                        NavigationLink {
-                            OrderHistoryView()
-                        } label: {
-                            Label("Meine Bestellungen", systemImage: "shippingbox")
-                        }
-                    } header: {
-                        Text("Bestellungen")
-                    }
-                    .listRowBackground(Color.white.opacity(colorScheme == .dark ? 0.1 : 0.5).background(.ultraThinMaterial))
-                    
-                    // Quick Actions
-                    Section("Schnellzugriff") {
-                        NavigationLink {
-                            MyPostsView()
-                        } label: {
-                            Label("Meine Posts", systemImage: "photo.on.rectangle")
-                        }
+                        .padding(.horizontal)
                         
-                        Button {
-                            appState.selectedTab = 2 // Editor tab
-                        } label: {
-                            Label("Neue Kette gestalten", systemImage: "wand.and.stars")
+                        // Legal & Info Wide Tiles
+                        VStack(spacing: 12) {
+                            NavigationLink {
+                                InfoPagesView()
+                            } label: {
+                                wideActionTile(title: "Informationen", icon: "info.circle.fill")
+                            }
                         }
+                        .padding(.horizontal)
+                        .padding(.top, 8)
                         
-                        Button {
-                            appState.selectedTab = 1 // Shop tab
-                        } label: {
-                            Label("Shop besuchen", systemImage: "bag")
-                        }
-                    }
-                    .listRowBackground(Color.white.opacity(colorScheme == .dark ? 0.1 : 0.5).background(.ultraThinMaterial))
-                    
-                    // Info Section
-                    Section("Rechtliches & Info") {
-                        NavigationLink {
-                            InfoPagesView()
-                        } label: {
-                            Label("Informationen", systemImage: "info.circle")
-                        }
-                    }
-                    .listRowBackground(Color.white.opacity(colorScheme == .dark ? 0.1 : 0.5).background(.ultraThinMaterial))
-                    
-                    // Account Section
-                    Section {
+                        // Logout Button
                         Button(role: .destructive) {
                             authStore.signOut()
                         } label: {
-                            HStack {
-                                Spacer()
-                                Text("Ausloggen")
-                                Spacer()
-                            }
+                            Text("Ausloggen")
+                                .fontWeight(.bold)
+                                .foregroundColor(.red)
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(Color.red.opacity(0.1))
+                                .cornerRadius(20)
                         }
+                        .padding(.horizontal)
+                        .padding(.top, 20)
+                        .padding(.bottom, 40)
                     }
-                    .listRowBackground(Color.white.opacity(colorScheme == .dark ? 0.1 : 0.5).background(.ultraThinMaterial))
+                    .padding(.top)
                 }
                 .coordinateSpace(name: "profile_scroll")
                 .navigationTitle("")
@@ -208,7 +234,7 @@ struct ProfileView: View {
                                     .font(.custom("CourierNewPS-BoldMT", size: 17))
                                 LocalImageView(name: "Logo.png", subdirectory: "Resources/images/startPage")
                                     .frame(height: 18)
-                                    .modifier(ColorInvertModifier(active: colorScheme == .dark)) // Invert for dark mode
+                                    .modifier(ColorInvertModifier(active: colorScheme == .dark))
                                     .offset(y: 1)
                             }
                             .transition(.move(edge: .top).combined(with: .opacity))
@@ -220,34 +246,57 @@ struct ProfileView: View {
                     await loadRecentChains()
                     await loadStoreCreditBalance()
                 }
-                .scrollContentBackground(.hidden)
+                .onChange(of: authStore.currentUser?.uid) { userId in
+                    if userId != nil {
+                        Task {
+                            await loadRecentChains()
+                            await loadStoreCreditBalance()
+                        }
+                    }
             }
+            .brandedBackground()
         }
     }
     
-    private func chainRow(_ chain: SavedChain) -> some View {
-        HStack {
-            // Chain dots preview – scrollable, fills available width
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 0) {
-                    ForEach(Array(chain.dots.enumerated()), id: \.offset) { _, dot in
-                        RemoteImageView(fileName: dot.image, storageFolder: "beads")
-                            .frame(width: dot.sizeX * 20, height: dot.sizeY * 20)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
+    // Helper view for grid tiles
+    private func tileView(title: String, icon: String, color: Color) -> some View {
+        VStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.system(size: 30))
+                .foregroundColor(color)
             
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(chain.name)
-                    .font(.subheadline)
-                    .lineLimit(1)
-                Text(String(format: "%.2f €", chain.calculatedCost))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            .fixedSize()
+            Text(title)
+                .font(.headline)
+                .multilineTextAlignment(.center)
         }
+        .frame(maxWidth: .infinity)
+        .frame(height: 120)
+        .background(Color.white.opacity(0.1))
+        .cornerRadius(24)
+        .overlay(
+            RoundedRectangle(cornerRadius: 24)
+                .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
+        )
+        .shadow(color: Color.black.opacity(0.03), radius: 8, x: 0, y: 4)
+    }
+    
+    // Helper view for wide tiles
+    private func wideActionTile(title: String, icon: String) -> some View {
+        HStack {
+            Label(title, systemImage: icon)
+                .font(.headline)
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .padding()
+        .background(Color.white.opacity(0.1))
+        .cornerRadius(16)
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
+        )
     }
     
     private func loadRecentChains() async {
@@ -274,21 +323,6 @@ struct ProfileView: View {
         .environmentObject(AppState())
 }
 
-struct BackgroundPatternModifier: ViewModifier {
-    var colorScheme: ColorScheme
-    func body(content: Content) -> some View {
-        if colorScheme == .dark {
-            content
-                .colorInvert() // White BG -> Black, Black Text -> White
-                .opacity(0.4) // "Pale gray" effect on black
-                .blendMode(.plusLighter) // Ensures it glows subtly on black
-        } else {
-            content
-                .opacity(0.7) // Increased from 0.3 for better visibility in light mode
-                .blendMode(.multiply) // Black text darkens the white BG
-        }
-    }
-}
 
 struct ColorInvertModifier: ViewModifier {
     var active: Bool

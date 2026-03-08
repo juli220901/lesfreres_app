@@ -57,6 +57,7 @@ struct FeedView: View {
                     await loadPosts()
                 }
             }
+            .brandedBackground()
         }
         .alert("Anmelden erforderlich", isPresented: $showLoginPrompt) {
             Button("OK", role: .cancel) {}
