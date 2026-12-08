@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+
+# Firebase-Konfiguration: nicht einchecken, siehe README
+GoogleService-Info.plist
+
+# Firebase-Admin-Schlüssel (nur lokal für scripts/migrate_to_firebase.py)
+scripts/serviceAccountKey.json
+serviceAccountKey*.json
+
+# Python
+__pycache__/
